@@ -1,0 +1,47 @@
+/* Dreamscape Global Styles */
+:root {
+  --bg-deep-space: #0a0414;
+  --cosmic-purple: rgba(139, 92, 246, 0.4);
+  --cosmic-violet: rgba(124, 58, 237, 0.35);
+  --cosmic-indigo: rgba(99, 102, 241, 0.3);
+  --cosmic-magenta: rgba(192, 132, 252, 0.25);
+  --glass-bg: rgba(20, 10, 40, 0.45);
+  --glass-border: rgba(192, 132, 252, 0.2);
+}
+
+body {
+  background-color: var(--bg-deep-space);
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.glass-panel {
+  background: linear-gradient(135deg, rgba(30, 27, 75, 0.5) 0%, rgba(20, 10, 40, 0.4) 100%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6), inset 0 1px 0 rgba(192,132,252,0.2), 0 0 40px rgba(139,92,246,0.15);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(192,132,252,0.5), 0 0 20px rgba(168,85,247,0.3), 0 0 30px rgba(139,92,246,0.2);
+}
+
+.title-font {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}

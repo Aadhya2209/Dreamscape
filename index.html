@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamScape | Celestial Wellness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cinzel:wght@400;700;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep-space: #0a0414;
+            --cosmic-purple: rgba(139, 92, 246, 0.4);
+            --cosmic-violet: rgba(124, 58, 237, 0.35);
+            --cosmic-indigo: rgba(99, 102, 241, 0.3);
+            --cosmic-magenta: rgba(192, 132, 252, 0.25);
+            --glass-bg: rgba(20, 10, 40, 0.45);
+            --glass-border: rgba(192, 132, 252, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0414;
+            color: #f8fafc;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Deep Space Base */
+        .deep-space {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            background: radial-gradient(ellipse at top, #1e1b4b 0%, #0a0414 50%, #050208 100%);
+        }
+
+        /* Cosmic Aurora Waves */
+        .cosmic-aurora {
+            position: fixed;
+            inset: 0;
+            z-index: -9;
+            background: 
+                radial-gradient(ellipse 800px 600px at 20% 30%, var(--cosmic-purple), transparent),
+                radial-gradient(ellipse 600px 800px at 80% 70%, var(--cosmic-violet), transparent),
+                radial-gradient(ellipse 700px 500px at 50% 90%, var(--cosmic-magenta), transparent);
+            filter: blur(100px);
+            opacity: 0.7;
+            animation: auroraDance 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraDance {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.7;
+            }
+            33% {
+                transform: translate(-2%, 2%) scale(1.05);
+                opacity: 0.8;
+            }
+            66% {
+                transform: translate(2%, -2%) scale(0.98);
+                opacity: 0.75;
+            }
+            100% {
+                transform: translate(0, 0) scale(1.02);
+                opacity: 0.7;
+            }
+        }
+
+        /* Twinkling Stars - Multiple Layers */
+        .stars-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -8;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 3px rgba(255, 255, 255, 0.8);
+            animation: sparkle linear infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Glowing Stars */
+        .star-glow {
+            box-shadow: 
+                0 0 4px rgba(255, 255, 255, 1),
+                0 0 8px rgba(192, 132, 252, 0.8),
+                0 0 12px rgba(168, 85, 247, 0.6);
+        }
+
+        /* Light Beams - Subtle and Elegant */
+        .light-beams {
+            position: fixed;
+            inset: 0;
+            z-index: -7;
+            opacity: 0.15;
+        }
+
+        .light-beam {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(192, 132, 252, 0.4) 50%,
+                transparent 100%
+            );
+            animation: shimmerBeam linear infinite;
+            transform-origin: top;
+        }
+
+        @keyframes shimmerBeam {
+            0%, 100% {
+                opacity: 0.1;
+                transform: scaleY(0.8);
+            }
+            50% {
+                opacity: 0.3;
+                transform: scaleY(1);
+            }
+        }
+
+        /* Constellation Connections - Subtle Lines */
+        .constellation-lines {
+            position: fixed;
+            inset: 0;
+            z-index: -6;
+            opacity: 0.1;
+        }
+
+        .constellation-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.5), transparent);
+            transform-origin: left center;
+            animation: pulseLine 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseLine {
+            0%, 100% {
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Nebula Clouds - Elegant and Subtle */
+        .nebula-clouds {
+            position: fixed;
+            inset: 0;
+            z-index: -8;
+            background: 
+                radial-gradient(circle 400px at 15% 25%, rgba(139, 92, 246, 0.12), transparent 50%),
+                radial-gradient(circle 500px at 85% 75%, rgba(168, 85, 247, 0.1), transparent 50%),
+                radial-gradient(circle 350px at 45% 60%, rgba(217, 70, 239, 0.08), transparent 50%);
+            filter: blur(60px);
+            animation: nebulaDrift 30s ease-in-out infinite;
+        }
+
+        @keyframes nebulaDrift {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(2%, -2%) rotate(1deg);
+                opacity: 0.6;
+            }
+        }
+
+        /* Floating Orbs - Subtle Ethereal Effect */
+        .floating-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: -6;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(192, 132, 252, 0.4), transparent 70%);
+            filter: blur(12px);
+            animation: floatOrb ease-in-out infinite;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.4;
+            }
+            50% {
+                transform: translateY(-30px) translateX(15px);
+                opacity: 0.7;
+            }
+        }
+
+        /* Glass Panel - Premium Look */
+        .glass-panel {
+            background: linear-gradient(
+                135deg,
+                rgba(30, 27, 75, 0.5) 0%,
+                rgba(20, 10, 40, 0.4) 100%
+            );
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(192, 132, 252, 0.2),
+                0 0 40px rgba(139, 92, 246, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(192, 132, 252, 0.1),
+                transparent
+            );
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Glow Effects */
+        .glow-text {
+            text-shadow: 
+                0 0 10px rgba(192, 132, 252, 0.5),
+                0 0 20px rgba(168, 85, 247, 0.3),
+                0 0 30px rgba(139, 92, 246, 0.2);
+        }
+
+        .title-font {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+        }
+
+        .elegant-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Premium Button Glow */
+        .cosmic-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cosmic-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(192, 132, 252, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cosmic-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cosmic-button:hover {
+            box-shadow: 
+                0 0 20px rgba(192, 132, 252, 0.6),
+                0 0 40px rgba(168, 85, 247, 0.4),
+                inset 0 0 20px rgba(192, 132, 252, 0.2);
+            border-color: rgba(192, 132, 252, 0.7);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(20, 10, 40, 0.3);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, rgba(139, 92, 246, 0.7), rgba(168, 85, 247, 0.7));
+            border-radius: 10px;
+            border: 2px solid rgba(20, 10, 40, 0.3);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, rgba(139, 92, 246, 0.9), rgba(168, 85, 247, 0.9));
+        }
+    </style>
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <!-- Deep Space Background -->
+    <div class="deep-space"></div>
+    
+    <!-- Cosmic Aurora -->
+    <div class="cosmic-aurora"></div>
+    
+    <!-- Nebula Clouds -->
+    <div class="nebula-clouds"></div>
+    
+    <!-- Stars Container -->
+    <div class="stars-layer" id="stars"></div>
+    
+    <!-- Light Beams (Elegant Alternative) -->
+    <div class="light-beams" id="light-beams"></div>
+    
+    <!-- Floating Orbs (Subtle) -->
+    <div class="floating-orbs" id="floating-orbs"></div>
+    
+    <!-- Constellation Lines (Optional, very subtle) -->
+    <div class="constellation-lines" id="constellation-lines"></div>
+    
+    <div id="root"></div>
+    
+    <script>
+        // Create twinkling stars with variety
+        function createStars() {
+            const container = document.getElementById('stars');
+            const starCount = 300;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Random glow for some stars
+                if (Math.random() > 0.85) {
+                    star.classList.add('star-glow');
+                }
+                
+                // Random position
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                
+                // Varied sizes
+                const size = Math.random() * 2.5 + 0.5;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                
+                // Varied animation
+                star.style.animationDuration = (Math.random() * 4 + 2) + 's';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(star);
+            }
+        }
+        
+        // Create subtle light beams
+        function createLightBeams() {
+            const container = document.getElementById('light-beams');
+            const beamPositions = [15, 35, 55, 75, 90];
+            
+            beamPositions.forEach((pos, index) => {
+                const beam = document.createElement('div');
+                beam.className = 'light-beam';
+                beam.style.left = pos + '%';
+                beam.style.animationDuration = (4 + index * 0.5) + 's';
+                beam.style.animationDelay = (index * 0.8) + 's';
+                container.appendChild(beam);
+            });
+        }
+        
+        // Create floating orbs
+        function createFloatingOrbs() {
+            const container = document.getElementById('floating-orbs');
+            const orbData = [
+                { size: 120, left: 10, top: 20, duration: 8 },
+                { size: 90, left: 70, top: 60, duration: 10 },
+                { size: 140, left: 85, top: 30, duration: 12 },
+                { size: 100, left: 30, top: 70, duration: 9 },
+                { size: 130, left: 50, top: 15, duration: 11 }
+            ];
+            
+            orbData.forEach((data, index) => {
+                const orb = document.createElement('div');
+                orb.className = 'orb';
+                orb.style.width = data.size + 'px';
+                orb.style.height = data.size + 'px';
+                orb.style.left = data.left + '%';
+                orb.style.top = data.top + '%';
+                orb.style.animationDuration = data.duration + 's';
+                orb.style.animationDelay = (index * 1.5) + 's';
+                container.appendChild(orb);
+            });
+        }
+        
+        // Create constellation lines (very subtle)
+        function createConstellationLines() {
+            const container = document.getElementById('constellation-lines');
+            const lineCount = 8;
+            
+            for (let i = 0; i < lineCount; i++) {
+                const line = document.createElement('div');
+                line.className = 'constellation-line';
+                
+                const width = Math.random() * 150 + 50;
+                line.style.width = width + 'px';
+                line.style.left = Math.random() * 90 + '%';
+                line.style.top = Math.random() * 90 + '%';
+                
+                const angle = Math.random() * 180 - 90;
+                line.style.transform = `rotate(${angle}deg)`;
+                
+                line.style.animationDuration = (3 + Math.random() * 2) + 's';
+                line.style.animationDelay = Math.random() * 4 + 's';
+                
+                container.appendChild(line);
+            }
+        }
+        
+        // Initialize all effects
+        createStars();
+        createLightBeams();
+        createFloatingOrbs();
+        createConstellationLines();
+    </script>
+    
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>

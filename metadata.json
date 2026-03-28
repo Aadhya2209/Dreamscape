@@ -1,0 +1,7 @@
+{
+  "name": "DreamScape",
+  "description": "A gamified sleep wellness application featuring sleep tracking, AI-powered dream journaling, breathing exercises, and calming soundscapes.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
